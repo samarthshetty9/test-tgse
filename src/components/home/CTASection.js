@@ -11,7 +11,7 @@ const CTASection = () => {
       <div className="relative mx-auto max-w-4xl">
 
         {/* Heading */}
-        <h2 className="mb-4 font-serif text-[2rem] font-bold leading-[1.1] sm:text-3xl md:mb-6 md:text-5xl">
+        <h2 className="mb-4 font-serif text-[2rem] font-bold leading-[1.1] sm:text-3xl md:mb-6 md:text-5xl sm:leading-9 md:leading-none">
           Ready to Join the TGSE Family?
         </h2>
 
@@ -21,7 +21,7 @@ const CTASection = () => {
         </svg>
 
         {/* Subtext */}
-        <p className="mx-auto mb-8 max-w-xl text-[0.98rem] leading-relaxed opacity-90 sm:text-base md:mb-10 md:max-w-none md:text-xl">
+        <p className="mx-auto mb-8 max-w-xl text-[0.98rem] leading-relaxed opacity-90 sm:text-base md:mb-10 md:max-w-none md:text-xl sm:leading-6 md:leading-7">
           Take the first step towards excellence. Apply now for admissions and
           give your child the gift of quality education.
         </p>
