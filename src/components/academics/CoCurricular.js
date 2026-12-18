@@ -23,7 +23,7 @@ const CoCurricular = () => {
                         <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300 inline-block">
                             {act.icon}
                         </div>
-                        <h4 className="text-xl font-bold text-[#5D1528] mb-4 font-serif">{act.name}</h4>
+                        <h3 className="text-xl font-bold text-[#5D1528] mb-4 font-serif">{act.name}</h3>
                         <ul className="text-sm text-gray-600 space-y-2">
                             {act.items.map((item, j) => (
                                 <li key={j}>{item}</li>
