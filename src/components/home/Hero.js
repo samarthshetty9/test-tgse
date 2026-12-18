@@ -89,7 +89,7 @@ const Hero = () => {
 
         {/* Subtext */}
         <p
-          className="animate-on-scroll mb-6 max-w-xl text-[0.98rem] font-light leading-relaxed text-white/95 sm:text-lg md:mb-8 md:max-w-2xl md:text-xl"
+          className="animate-on-scroll mb-6 max-w-xl text-[0.98rem] font-light leading-relaxed text-white/95 sm:text-lg md:mb-8 md:max-w-2xl md:text-xl sm:leading-7 md:leading-7"
           style={{ animationDelay: '0.4s' }}
         >
           Skills, AI and subjects for Grade 6th to 10th at our Tadasinakoppa
