@@ -53,7 +53,7 @@ const Navbar = () => {
           />
 
           <div className="flex flex-col">
-            <span className="text-[#5D1528] font-serif font-bold text-lg md:text-xl leading-tight">
+            <span className="text-[#5D1528] font-serif font-bold text-lg md:text-xl leading-tight md:leading-7">
               The Global School
             </span>
             <span className="text-[#5D1528] font-serif text-xs md:text-sm tracking-wide">
