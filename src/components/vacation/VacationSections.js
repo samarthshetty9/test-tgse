@@ -2,6 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 import logo from '../../assets/logo.png';
 import EnquiryForm from './EnquiryForm';
+import { NAP, vacationFaqs, vacationShortAnswers } from '@/lib/seo';
 
 // Landing page sections for the summer vacation classes page.
 // One job: get the registration. Minimal chrome, no links away from the page.
@@ -98,13 +99,14 @@ const LandingHero = () => (
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white leading-[1.12] mb-4 drop-shadow-lg">
-            45 days that come back as{' '}
-            <span className="text-[#F3D03E]">marks, confidence and a real project.</span>
+            Summer vacation classes{' '}
+            <span className="text-[#F3D03E]">in Dharwad, for Class 6 to 10</span>
           </h1>
 
           <p className="text-white/90 text-base md:text-lg font-light leading-relaxed max-w-xl mx-auto md:mx-0 mb-6">
-            Maths, Science and English rebuilt. A stage to speak on. And a working AI project your
-            child builds and shows you. 2 April to 24 May 2027.
+            45 days that come back as marks, confidence and a real project. Maths, Science and
+            English rebuilt, a stage to speak on, and a working AI project your child builds and
+            shows you, on the TGSE campus in Dharwad. 2 April to 24 May 2027.
           </p>
 
           <a
@@ -129,7 +131,7 @@ const LandingHero = () => (
           <div className="absolute -inset-3 bg-[#F3D03E]/20 rounded-[2rem] rotate-2"></div>
           <img
             src="/2.jpeg"
-            alt="TGSE students presenting the science model they built"
+            alt="Students presenting the science model they built at TGSE, Dharwad"
             className="relative w-full h-[420px] object-cover rounded-[1.75rem] border-4 border-white/15 shadow-2xl"
           />
           <div className="absolute -bottom-4 left-6 bg-[#FDFBF7] text-[#5D1528] rounded-xl px-4 py-2.5 shadow-xl">
@@ -138,6 +140,35 @@ const LandingHero = () => (
           </div>
         </div>
       </div>
+    </div>
+  </section>
+);
+
+/* ------------------------------------------------------------------ */
+/* The short answer (what a search snippet or an assistant can quote)  */
+/* ------------------------------------------------------------------ */
+
+const ShortAnswer = () => (
+  <section className="bg-[#FDFBF7] py-10 md:py-14 px-5 md:px-8">
+    <div className="max-w-3xl mx-auto">
+      <h2 className="text-center text-2xl md:text-3xl font-serif font-bold text-[#5D1528]">
+        Summer vacation classes in Dharwad: the short answer
+      </h2>
+      <Ornament />
+
+      <dl className="mt-7 bg-white rounded-2xl border border-[#5D1528]/10 p-5 md:p-7 shadow-sm">
+        {vacationShortAnswers.map((item) => (
+          <div
+            key={item.term}
+            className="sm:grid sm:grid-cols-[150px_1fr] sm:gap-5 border-b border-[#5D1528]/10 pb-4 mb-4 last:border-0 last:pb-0 last:mb-0"
+          >
+            <dt className="text-[10px] font-bold uppercase tracking-widest text-[#5D1528]/60 mb-1 sm:mb-0 sm:pt-0.5">
+              {item.term}
+            </dt>
+            <dd className="text-gray-700 leading-relaxed text-sm md:text-base">{item.answer}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 );
@@ -254,7 +285,8 @@ const ProgramJourney = () => (
       </h2>
       <Ornament />
       <p className="text-center text-gray-600 max-w-xl mx-auto mb-9 text-sm md:text-base">
-        First the basics, then the voice, then something real to show for it.
+        First the basics, then the voice, then something real to show for it. All 45 days run on
+        the TGSE campus in Dharwad.
       </p>
 
       <div>
@@ -398,8 +430,8 @@ const EnquirySection = () => (
       <EnquiryForm />
 
       <p className="text-center text-xs text-gray-500 mt-5">
-        Grades 6 to 10 &middot; 2 April to 24 May 2027 &middot; 45 days &middot; Near Navalur bridge,
-        Tadasinakoppa, Dharwad 580114
+        Grades 6 to 10 &middot; 2 April to 24 May 2027 &middot; 45 days &middot; {NAP.street},{' '}
+        {NAP.city} {NAP.postalCode}
       </p>
     </div>
   </section>
@@ -409,32 +441,13 @@ const EnquirySection = () => (
 /* FAQ                                                                 */
 /* ------------------------------------------------------------------ */
 
-const faqs = [
-  { q: 'Who can join?', a: 'Students going into Grade 6 to Grade 10.' },
-  { q: 'When does it run?', a: 'From 2 April to 24 May 2027, a total of 45 days.' },
-  {
-    q: 'My child has never coded. Is that a problem?',
-    a: 'No. No prior coding is needed. The project and AI work starts from the basics.',
-  },
-  {
-    q: 'What are the timings and the fee?',
-    a: 'Call the admissions office on 95910 43381, 95380 01300, 98862 28821 or 98806 10767 and they will tell you the timings and the fee for your child.',
-  },
-  {
-    q: 'How does my child get to school?',
-    a: 'School bus transport is available. Ask the admissions office about the route for your area when you call.',
-  },
-  {
-    q: 'What will my child come home with?',
-    a: 'A working prototype they built, stage confidence, AI skills from the project work, and a certificate, presented on parent demo day.',
-  },
-];
+const faqs = vacationFaqs;
 
 const VacationFaq = () => (
   <section className="bg-white py-12 md:py-16 px-5 md:px-8">
     <div className="max-w-2xl mx-auto">
       <h2 className="text-center text-2xl md:text-3xl font-serif font-bold text-[#5D1528]">
-        Questions parents ask
+        Questions parents ask about vacation classes in Dharwad
       </h2>
       <Ornament />
 
@@ -499,9 +512,9 @@ const LandingFooter = () => (
   <footer className="bg-[#4a1120] text-white/70 px-5 md:px-8 pt-8 pb-24 md:pb-8">
     <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm">
       <p className="leading-relaxed">
-        The Global School Of Excellence
+        {NAP.name}
         <br />
-        Near Navalur bridge, Tadasinakoppa, Dharwad 580114
+        {NAP.street}, {NAP.city} {NAP.postalCode}, {NAP.region}
       </p>
       <div className="flex flex-col sm:flex-row gap-2 sm:gap-5">
         <a href={'tel:' + PHONE_TEL} className="hover:text-white transition-colors">
@@ -535,6 +548,7 @@ const MobileCtaBar = () => (
 export {
   LandingHeader,
   LandingHero,
+  ShortAnswer,
   TakeHomeStrip,
   ProgramJourney,
   PhotoBand,
