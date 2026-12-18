@@ -7,6 +7,8 @@ const LAST_UPDATED = '2026-12-18';
 const pages = [
   { path: '/', changeFrequency: 'monthly', priority: 1 },
   { path: '/vacation-classes', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/summer-classes-fees-and-dates', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/summer-ai-and-robotics-classes', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/admissions', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/academics', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/about-us', changeFrequency: 'yearly', priority: 0.6 },
