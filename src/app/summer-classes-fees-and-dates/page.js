@@ -89,7 +89,7 @@ export default function FeesAndDatesPage() {
                   <dt className="text-[10px] font-bold uppercase tracking-widest text-[#5D1528]/60 mb-1 sm:mb-0 sm:pt-0.5">
                     {item.term}
                   </dt>
-                  <dd className="text-gray-700 leading-relaxed text-sm md:text-base">{item.answer}</dd>
+                  <dd className="text-gray-700 leading-relaxed text-sm md:text-base md:leading-6">{item.answer}</dd>
                 </div>
               ))}
             </dl>
@@ -132,7 +132,7 @@ export default function FeesAndDatesPage() {
                       </svg>
                     </span>
                   </summary>
-                  <p className="pb-4 pr-8 text-sm md:text-base text-gray-600 leading-relaxed">{faq.a}</p>
+                  <p className="pb-4 pr-8 text-sm md:text-base text-gray-600 leading-relaxed md:leading-6">{faq.a}</p>
                 </details>
               ))}
             </div>
