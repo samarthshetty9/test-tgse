@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -111,4 +111,32 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tailwind v3 compatibility                                          */
+/* The site was built against the v3 CDN. v4 renamed several scales,   */
+/* so the same class name now means a different value. These restore   */
+/* the values the design was drawn with.                              */
+/* ------------------------------------------------------------------ */
+@theme {
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --blur-sm: 4px;
+  --blur-md: 12px;
+  --blur-lg: 16px;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --default-ring-width: 3px;
+}
+
+@layer base {
+  /* v3 gave every border a grey default; v4 uses currentColor. */
+  *, ::before, ::after, ::backdrop {
+    border-color: #e5e7eb;
+  }
 }
