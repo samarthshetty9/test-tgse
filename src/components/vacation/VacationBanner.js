@@ -10,7 +10,7 @@ const VacationBanner = () => {
     >
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center sm:py-3">
 
-        <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[11px] font-medium leading-snug text-white sm:text-xs md:text-sm">
+        <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[11px] font-medium leading-snug text-white sm:text-xs md:text-sm sm:leading-4 md:leading-5">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F3D03E]"></span>
             <span className="sm:hidden">Vacation classes</span>
