@@ -35,7 +35,10 @@ const Testimonials = () => (
     ></div>
 
     <div className="relative z-10 mx-auto mb-10 max-w-3xl text-center md:mb-16">
-      <h3 className="animate-on-scroll mb-3 font-serif text-[1.9rem] font-bold leading-tight text-[#5D1528] sm:text-3xl md:text-4xl">
+      <span className="animate-on-scroll mb-2 block text-[11px] font-bold uppercase tracking-[0.22em] text-[#C9A227] md:text-xs">
+        From our parents
+      </span>
+      <h3 className="animate-on-scroll mb-3 font-serif text-[2rem] font-bold leading-[1.1] text-[#5D1528] sm:text-3xl md:text-4xl">
         What Our Community Says
       </h3>
 
@@ -56,7 +59,7 @@ const Testimonials = () => (
       {testimonials.map((t, i) => (
         <div
           key={i}
-          className="animate-on-scroll group relative rounded-[1.5rem] border border-[#5D1528]/5 bg-white p-6 shadow-[0_6px_20px_rgba(93,21,40,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-8 md:p-10"
+          className={`animate-on-scroll group relative rounded-[1.5rem] border border-[#5D1528]/5 bg-white p-6 shadow-[0_6px_20px_rgba(93,21,40,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl sm:p-8 md:p-10 ${i === 1 ? 'md:-mt-3' : ''}`}
           style={{ animationDelay: `${0.2 + (i * 0.1)}s` }}
         >
           {/* Giant Quote Watermark (Absolute Position) */}

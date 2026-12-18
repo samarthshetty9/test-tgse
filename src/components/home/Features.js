@@ -38,15 +38,20 @@ const Features = () => (
 
     <div className="relative z-10">
 
+      {/* Eyebrow */}
+      <span className="animate-on-scroll mb-2 block text-[11px] font-bold uppercase tracking-[0.22em] text-[#C9A227] md:text-xs">
+        The TGSE way
+      </span>
+
       {/* Header */}
-      <h3 className="animate-on-scroll text-[1.9rem] font-serif font-bold leading-tight text-[#5D1528] sm:text-3xl md:text-4xl">
+      <h3 className="animate-on-scroll text-[2rem] font-serif font-bold leading-[1.1] text-[#5D1528] sm:text-3xl md:text-4xl">
         Why Choose TGSE?
       </h3>
 
       {/* POLISH 2: Decorative Divider */}
       <div className="mb-5 mt-3 flex items-center justify-center gap-2">
         <div className="h-px w-10 bg-[#F3D03E] md:w-12"></div>
-        <div className="h-2 w-2 rotate-45 bg-[#F3D03E]"></div>
+        <div className="tgse-wiggle h-2 w-2 rotate-45 bg-[#F3D03E]"></div>
         <div className="h-px w-10 bg-[#F3D03E] md:w-12"></div>
       </div>
 
@@ -60,16 +65,19 @@ const Features = () => (
           <div
             key={i}
             style={{ animationDelay: `${0.2 + (i * 0.1)}s` }}
-            className="animate-on-scroll group relative flex flex-row items-center gap-4 rounded-[1.5rem] border border-[#5D1528]/5 bg-white p-5 text-left shadow-[0_6px_20px_rgba(93,21,40,0.06)] transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl sm:flex-col sm:gap-0 sm:p-7 sm:text-center md:p-8"
+            className="animate-on-scroll group relative flex flex-row items-center gap-4 overflow-hidden rounded-[1.5rem] border border-[#5D1528]/5 bg-white p-5 text-left shadow-[0_6px_20px_rgba(93,21,40,0.06)] transition-all duration-300 hover:-translate-y-2 hover:rotate-[-1deg] hover:shadow-2xl sm:flex-col sm:gap-0 sm:p-7 sm:text-center md:p-8"
           >
             {/* Gold corner dot, a small school-notebook touch */}
-            <span className="absolute right-4 top-4 hidden h-1.5 w-1.5 rounded-full bg-[#F3D03E]/70 sm:block"></span>
+            <span className="absolute right-4 top-4 hidden h-1.5 w-1.5 rounded-full bg-[#F3D03E]/80 sm:block"></span>
 
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#5D1528]/5 text-[#5D1528] transition-colors duration-300 group-hover:bg-[#5D1528] group-hover:text-[#F3D03E] sm:mb-5 sm:h-14 sm:w-14">
+            {/* A soft gold wash appears on hover */}
+            <span className="pointer-events-none absolute inset-x-0 -bottom-16 h-24 bg-[#F3D03E]/15 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"></span>
+
+            <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#5D1528]/5 text-[#5D1528] transition-all duration-300 group-hover:-rotate-6 group-hover:bg-[#5D1528] group-hover:text-[#F3D03E] sm:mb-5 sm:h-14 sm:w-14">
               {item.icon}
             </div>
 
-            <div className="min-w-0">
+            <div className="relative min-w-0">
               <h4 className="mb-1 font-serif text-[1.05rem] font-bold text-[#5D1528] sm:mb-2 sm:text-lg">
                 {item.title}
               </h4>
@@ -78,7 +86,7 @@ const Features = () => (
               </p>
             </div>
 
-            <div className="absolute bottom-5 hidden items-center justify-center gap-1 text-sm font-bold text-[#F3D03E] opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:static sm:mt-auto sm:flex">
+            <div className="absolute bottom-5 hidden items-center justify-center gap-1 text-sm font-bold text-[#C9A227] opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:static sm:mt-auto sm:flex">
               Learn More
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
             </div>

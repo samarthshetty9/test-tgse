@@ -55,13 +55,18 @@ const Stats = () => (
       <div className="grid grid-cols-2 gap-px bg-[#F3D03E]/20 md:grid-cols-4">
 
         {statItems.map((stat, i) => (
-          <div key={i} className="group flex flex-col items-center justify-center bg-[#5D1528] px-3 py-6 text-center md:px-6 md:py-9">
+          <div key={i} className="group relative flex flex-col items-center justify-center overflow-hidden bg-[#5D1528] px-3 py-6 text-center transition-transform duration-300 hover:-translate-y-0.5 md:px-6 md:py-9">
+
+            {/* Tiny gold sparkle, hidden on the smallest screens */}
+            <svg className="tgse-float pointer-events-none absolute right-2 top-2 hidden h-3 w-3 text-[#F3D03E]/50 sm:block" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.2 6.3L21 10.5l-6.8 2.2L12 19l-2.2-6.3L3 10.5l6.8-2.2z" />
+            </svg>
 
             <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-[#F3D03E]/10 text-[#F3D03E] ring-1 ring-[#F3D03E]/25 transition-transform duration-300 group-hover:scale-110 md:mb-3 md:h-11 md:w-11">
               {stat.icon}
             </span>
 
-            <span className="font-serif text-[1.6rem] font-bold leading-none text-[#F3D03E] transition-transform duration-300 group-hover:scale-105 sm:text-4xl md:text-5xl">
+            <span className="font-serif text-[1.7rem] font-bold leading-none text-[#F3D03E] transition-transform duration-300 group-hover:scale-110 sm:text-4xl md:text-5xl">
               {stat.value}
             </span>
 
