@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import logo from '../../assets/logo.png';
 import EnquiryForm from './EnquiryForm';
 import { NAP, vacationFaqs, vacationShortAnswers } from '@/lib/seo';
@@ -510,20 +511,37 @@ const FinalCta = () => (
 
 const LandingFooter = () => (
   <footer className="bg-[#4a1120] text-white/70 px-5 md:px-8 pt-8 pb-24 md:pb-8">
-    <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm">
-      <p className="leading-relaxed">
-        {NAP.name}
-        <br />
-        {NAP.street}, {NAP.city} {NAP.postalCode}, {NAP.region}
-      </p>
-      <div className="flex flex-col sm:flex-row gap-2 sm:gap-5">
-        <a href={'tel:' + PHONE_TEL} className="hover:text-white transition-colors">
-          {PHONE_DISPLAY}
-        </a>
-        <a href="mailto:principal@tgse.org.in" className="hover:text-white transition-colors">
-          principal@tgse.org.in
-        </a>
+    <div className="max-w-5xl mx-auto">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm">
+        <p className="leading-relaxed">
+          {NAP.name}
+          <br />
+          {NAP.street}, {NAP.city} {NAP.postalCode}, {NAP.region}
+        </p>
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-5">
+          <a href={'tel:' + PHONE_TEL} className="hover:text-white transition-colors">
+            {PHONE_DISPLAY}
+          </a>
+          <a href="mailto:principal@tgse.org.in" className="hover:text-white transition-colors">
+            principal@tgse.org.in
+          </a>
+        </div>
       </div>
+
+      <p className="mt-5 pt-4 border-t border-white/10 text-xs text-white/60 flex flex-wrap gap-x-4 gap-y-1.5">
+        <Link href="/summer-classes-fees-and-dates" className="hover:text-white transition-colors">
+          Fees, timings and dates
+        </Link>
+        <Link href="/summer-ai-and-robotics-classes" className="hover:text-white transition-colors">
+          AI and robotics classes
+        </Link>
+        <Link href="/gallery" className="hover:text-white transition-colors">
+          Campus photos
+        </Link>
+        <Link href="/admissions" className="hover:text-white transition-colors">
+          School admissions
+        </Link>
+      </p>
     </div>
   </footer>
 );

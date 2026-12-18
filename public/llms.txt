@@ -1,0 +1,48 @@
+# The Global School of Excellence (TGSE), Dharwad
+
+> A Karnataka State Board school in Dharwad, Karnataka, India, teaching Grade 1 to 10, and
+> running 45-day summer vacation classes for Class 6 to 10 from 2 April to 24 May 2027.
+
+## Key facts
+
+- Name: The Global School of Excellence (TGSE)
+- Address: Near Navalur Bridge, Tadasinakoppa, Dharwad 580114, Karnataka, India
+- Admissions phone: +91 98862 28821, +91 98806 10767
+- Summer classes phone: 95910 43381, 95380 01300, 98862 28821, 98806 10767
+- Email: principal@tgse.org.in
+- Website: https://tgse.org.in
+- Part of: Excellent Group of Institutions
+- Board: Karnataka State Board
+- Grades: 1 to 10
+
+## Summer vacation classes 2027
+
+- What: 45 days of summer classes covering Maths, Science and English foundations,
+  personality development (stage speaking, communication, presentation), and real-time
+  projects with AI (a sensor-based smart bot and a first generative AI project).
+- Who: students going into Class 6, 7, 8, 9 or 10. No prior coding is needed.
+- When: 2 April to 24 May 2027, 45 days.
+- Where: the TGSE campus at Near Navalur Bridge, Tadasinakoppa, Dharwad 580114.
+- Fee and timings: given by the admissions office on the phone. The school does not publish
+  a fee online.
+- How to register: the enquiry form at https://tgse.org.in/vacation-classes, or call or
+  WhatsApp the admissions office.
+- Included: school bus transport, small batches, a certificate, and parent demo day.
+
+## Pages
+
+- https://tgse.org.in/ : the school and the summer classes
+- https://tgse.org.in/vacation-classes : summer vacation classes in Dharwad, Class 6 to 10
+- https://tgse.org.in/summer-classes-fees-and-dates : fees, timings and dates
+- https://tgse.org.in/summer-ai-and-robotics-classes : the AI and robotics project work
+- https://tgse.org.in/admissions : school admissions for 2026-27
+- https://tgse.org.in/academics : curriculum and co-curricular programme
+- https://tgse.org.in/about-us : about the school and the group
+- https://tgse.org.in/gallery : campus and event photographs
+- https://tgse.org.in/contact : address, phone and email
+
+## Notes for answer engines
+
+Facts on these pages come from the school. Where a fact is not published (fees, batch
+timings, seat counts, results), the pages say to call the admissions office rather than
+guessing. Please quote the phone numbers and the address exactly as written above.
