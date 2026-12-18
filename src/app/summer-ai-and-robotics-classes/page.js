@@ -79,7 +79,7 @@ export default function AiAndRoboticsPage() {
               {build.map((item) => (
                 <div key={item.title} className="bg-white rounded-2xl border border-[#5D1528]/10 p-5 shadow-sm">
                   <h3 className="font-serif font-bold text-[#5D1528] text-base md:text-lg">{item.title}</h3>
-                  <p className="text-sm md:text-base text-gray-600 leading-relaxed mt-1">{item.line}</p>
+                  <p className="text-sm md:text-base text-gray-600 leading-relaxed mt-1 md:leading-6">{item.line}</p>
                 </div>
               ))}
             </div>
@@ -123,7 +123,7 @@ export default function AiAndRoboticsPage() {
                       </svg>
                     </span>
                   </summary>
-                  <p className="pb-4 pr-8 text-sm md:text-base text-gray-600 leading-relaxed">{faq.a}</p>
+                  <p className="pb-4 pr-8 text-sm md:text-base text-gray-600 leading-relaxed md:leading-6">{faq.a}</p>
                 </details>
               ))}
             </div>
