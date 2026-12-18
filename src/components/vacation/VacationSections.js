@@ -99,12 +99,12 @@ const LandingHero = () => (
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white leading-[1.12] mb-4 drop-shadow-lg">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white leading-[1.12] mb-4 drop-shadow-lg sm:leading-10 lg:leading-none">
             Summer vacation classes{' '}
             <span className="text-[#F3D03E]">in Dharwad, for Class 6 to 10</span>
           </h1>
 
-          <p className="text-white/90 text-base md:text-lg font-light leading-relaxed max-w-xl mx-auto md:mx-0 mb-6">
+          <p className="text-white/90 text-base md:text-lg font-light leading-relaxed max-w-xl mx-auto md:mx-0 mb-6 md:leading-7">
             45 days that come back as marks, confidence and a real project. Maths, Science and
             English rebuilt, a stage to speak on, and a working AI project your child builds and
             shows you, on the TGSE campus in Dharwad. 2 April to 24 May 2027.
@@ -130,11 +130,16 @@ const LandingHero = () => (
 
         <div className="relative hidden md:block">
           <div className="absolute -inset-3 bg-[#F3D03E]/20 rounded-[2rem] rotate-2"></div>
-          <img
-            src="/2.jpeg"
-            alt="Students presenting the science model they built at TGSE, Dharwad"
-            className="relative w-full h-[420px] object-cover rounded-[1.75rem] border-4 border-white/15 shadow-2xl"
-          />
+          <div className="relative w-full h-[420px] rounded-[1.75rem] border-4 border-white/15 shadow-2xl overflow-hidden">
+            <Image
+              src="/2.jpeg"
+              alt="Students presenting the science model they built at TGSE, Dharwad"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 40vw"
+              className="object-cover"
+            />
+          </div>
           <div className="absolute -bottom-4 left-6 bg-[#FDFBF7] text-[#5D1528] rounded-xl px-4 py-2.5 shadow-xl">
             <p className="text-[10px] font-bold uppercase tracking-widest text-[#5D1528]/60">Program dates</p>
             <p className="font-serif font-bold text-base">2 April to 24 May 2027</p>
@@ -166,7 +171,7 @@ const ShortAnswer = () => (
             <dt className="text-[10px] font-bold uppercase tracking-widest text-[#5D1528]/60 mb-1 sm:mb-0 sm:pt-0.5">
               {item.term}
             </dt>
-            <dd className="text-gray-700 leading-relaxed text-sm md:text-base">{item.answer}</dd>
+            <dd className="text-gray-700 leading-relaxed text-sm md:text-base md:leading-6">{item.answer}</dd>
           </div>
         ))}
       </dl>
@@ -239,7 +244,7 @@ const TakeHomeStrip = () => (
               {item.icon}
             </div>
             <h3 className="font-serif font-bold text-white text-sm md:text-base mb-1">{item.title}</h3>
-            <p className="text-white/70 text-xs md:text-sm leading-relaxed">{item.line}</p>
+            <p className="text-white/70 text-xs md:text-sm leading-relaxed md:leading-5">{item.line}</p>
           </div>
         ))}
       </div>
@@ -313,7 +318,7 @@ const ProgramJourney = () => (
                 </h3>
               </div>
 
-              <p className="text-gray-600 leading-relaxed mb-3 text-sm md:text-base">{step.pitch}</p>
+              <p className="text-gray-600 leading-relaxed mb-3 text-sm md:text-base md:leading-6">{step.pitch}</p>
 
               <ul className="flex flex-wrap gap-2 mb-3">
                 {step.points.map((point) => (
@@ -353,10 +358,12 @@ const PhotoBand = () => (
     <div className="max-w-5xl mx-auto grid grid-cols-2 gap-3 md:gap-5">
       {photoBand.map((photo) => (
         <figure key={photo.src} className="relative overflow-hidden rounded-2xl shadow-md">
-          <img
+          <Image
             src={photo.src}
             alt={photo.alt}
-            loading="lazy"
+            width={900}
+            height={675}
+            sizes="(max-width: 768px) 50vw, 25vw"
             className="w-full h-[150px] md:h-[230px] object-cover"
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#5D1528]/90 to-transparent px-3 pt-8 pb-2.5 text-white text-[11px] md:text-sm font-medium">
@@ -372,7 +379,7 @@ const ProofBand = () => (
   <section className="bg-[#F3D03E] px-5 md:px-8 py-9 md:py-12">
     <div className="max-w-5xl mx-auto text-center">
       <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#5D1528]/70 mb-2">Limited seats</p>
-      <h2 className="text-xl md:text-3xl font-serif font-bold text-[#5D1528] leading-tight">
+      <h2 className="text-xl md:text-3xl font-serif font-bold text-[#5D1528] leading-tight md:leading-9">
         Small batches fill early. Put your child&apos;s name down.
       </h2>
 
@@ -463,7 +470,7 @@ const VacationFaq = () => (
                 </svg>
               </span>
             </summary>
-            <p className="pb-4 pr-8 text-sm md:text-base text-gray-600 leading-relaxed">{faq.a}</p>
+            <p className="pb-4 pr-8 text-sm md:text-base text-gray-600 leading-relaxed md:leading-6">{faq.a}</p>
           </details>
         ))}
       </div>
