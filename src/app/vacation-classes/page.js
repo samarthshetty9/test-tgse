@@ -1,17 +1,14 @@
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
 import {
-  VacationHero,
-  ProgramGlance,
-  SummerContrast,
-  ProgramJourney,
+  LandingHeader,
+  LandingHero,
   TakeHomeStrip,
-  BeyondClassroom,
-  PhotoStrip,
+  ProgramJourney,
+  PhotoBand,
+  ProofBand,
+  EnquirySection,
   VacationFaq,
-  UrgencyBand,
-  VacationRegister,
-  SchoolStrip,
+  FinalCta,
+  LandingFooter,
   MobileCtaBar,
 } from '@/components/vacation/VacationSections';
 
@@ -24,21 +21,18 @@ export const metadata = {
 export default function VacationClassesPage() {
   return (
     <div className="flex flex-col min-h-screen bg-[#FDFBF7]">
-      <Navbar />
-      <main className="flex-grow pt-20 pb-20 md:pb-0">
-        <VacationHero />
-        <ProgramGlance />
-        <SummerContrast />
-        <ProgramJourney />
+      <LandingHeader />
+      <main className="flex-grow">
+        <LandingHero />
         <TakeHomeStrip />
-        <BeyondClassroom />
-        <PhotoStrip />
+        <ProgramJourney />
+        <PhotoBand />
+        <ProofBand />
+        <EnquirySection />
         <VacationFaq />
-        <UrgencyBand />
-        <VacationRegister />
-        <SchoolStrip />
+        <FinalCta />
       </main>
-      <Footer />
+      <LandingFooter />
       <MobileCtaBar />
     </div>
   );

@@ -1,9 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { REGISTRATION_FORM_URL } from '@/lib/registration';
 
+// The vacation classes page is a standalone landing page: it carries its own
+// registration form and CTA, so the site-wide popup stays out of its way.
+const LANDING_PAGE_ROUTES = ['/vacation-classes'];
+
 const AdmissionsPopup = () => {
+  const pathname = usePathname();
+  const isLandingPage = LANDING_PAGE_ROUTES.includes(pathname);
   const [open, setOpen] = useState(false);
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
@@ -12,9 +19,10 @@ const AdmissionsPopup = () => {
   // Opens on every page load. It runs in the browser only, so nothing is
   // rendered on the server and the popup never hides content from crawlers.
   useEffect(() => {
+    if (isLandingPage) return;
     lastFocused.current = document.activeElement;
     setOpen(true);
-  }, []);
+  }, [isLandingPage]);
 
   const close = () => setOpen(false);
 
@@ -65,7 +73,7 @@ const AdmissionsPopup = () => {
     }
   }, [open]);
 
-  if (!open) return null;
+  if (!open || isLandingPage) return null;
 
   return (
     <div
