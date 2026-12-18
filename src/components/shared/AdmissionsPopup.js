@@ -121,11 +121,11 @@ const AdmissionsPopup = () => {
               </span>
             </span>
 
-            <h2 id="admissions-popup-title" className="text-2xl md:text-3xl font-serif font-bold mt-5 leading-tight">
+            <h2 id="admissions-popup-title" className="text-2xl md:text-3xl font-serif font-bold mt-5 leading-tight md:leading-9">
               Summer Vacation Classes 2027
             </h2>
 
-            <p className="text-white/85 text-sm md:text-base mt-3 leading-relaxed">
+            <p className="text-white/85 text-sm md:text-base mt-3 leading-relaxed md:leading-6">
               Grade 6th to 10th, 2 April to 24 May 2027, 45 days
             </p>
 
