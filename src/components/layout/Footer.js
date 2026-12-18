@@ -1,4 +1,15 @@
 import React from 'react';
+import Link from 'next/link';
+import { NAP } from '@/lib/seo';
+
+// Real destinations: these used to be href="#" and led nowhere.
+const footerLinks = [
+  { label: 'About Us', href: '/about-us' },
+  { label: 'Academics', href: '/academics' },
+  { label: 'Admissions', href: '/admissions' },
+  { label: 'Summer Vacation Classes', href: '/vacation-classes' },
+  { label: 'Gallery', href: '/gallery' },
+];
 
 const Footer = () => (
   // Background: Deep Maroon. Added a subtle Top Border in Gold/20 for definition.
@@ -20,13 +31,13 @@ const Footer = () => (
       <div>
         <h4 className="font-serif font-bold text-lg mb-6 text-[#F3D03E]">Explore</h4>
         <ul className="space-y-4 text-sm text-white/70">
-          {['About Us', 'Academics', 'Admissions', 'Student Life'].map((item) => (
-            <li key={item}>
-              <a href="#" className="hover:text-white transition-colors flex items-center gap-2 group">
+          {footerLinks.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="hover:text-white transition-colors flex items-center gap-2 group">
                 {/* Tiny Gold Dot appears on hover */}
                 <span className="w-1.5 h-1.5 rounded-full bg-[#F3D03E] opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                {item}
-              </a>
+                {item.label}
+              </Link>
             </li>
           ))}
         </ul>
@@ -39,12 +50,18 @@ const Footer = () => (
           <div className="flex items-start gap-3">
             {/* Map Pin Icon */}
             <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-[#F3D03E] mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-            <p>The Global School Of Excellence,<br />Near Navalur bridge,<br />Tadasinakoppa, Dharwad- 580114</p>
+            <p>
+              {NAP.name},<br />
+              {NAP.street},<br />
+              {NAP.city} {NAP.postalCode}, {NAP.region}
+            </p>
           </div>
           <div className="flex items-center gap-3">
             {/* Phone Icon */}
             <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-[#F3D03E] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-            <p>+91 98862 28821, +91 98806 10767</p>
+            <p>
+              {NAP.phoneDisplay}, {NAP.phoneSecondDisplay}
+            </p>
           </div>
         </div>
       </div>

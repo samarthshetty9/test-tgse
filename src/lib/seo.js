@@ -138,11 +138,15 @@ export const breadcrumbJsonLd = {
 export const vacationFaqs = [
   {
     q: 'Who can join?',
-    a: 'Students going into Class 6 to Class 10.',
+    a: 'Students going into Grade 6 to Grade 10.',
   },
   {
     q: 'When does it run?',
     a: 'From 2 April to 24 May 2027, a total of 45 days.',
+  },
+  {
+    q: 'Where are the classes held?',
+    a: `On the TGSE campus at ${NAP.street}, ${NAP.city} ${NAP.postalCode}, ${NAP.region}.`,
   },
   {
     q: 'My child has never coded. Is that a problem?',
@@ -157,16 +161,12 @@ export const vacationFaqs = [
     a: 'School bus transport is available. Ask the admissions office about the route for your area when you call.',
   },
   {
-    q: 'What will my child actually come home with?',
-    a: 'A working prototype they built, stage confidence from speaking in front of an audience, AI skills from the project work, and a certificate, presented on parent demo day.',
+    q: 'What will my child come home with?',
+    a: 'A working prototype they built, stage confidence, AI skills from the project work, and a certificate, presented on parent demo day.',
   },
   {
     q: 'How do I register?',
-    a: 'Fill the online application form, or call or WhatsApp the admissions office. Seats are limited and batches are small.',
-  },
-  {
-    q: 'Where is it held?',
-    a: 'On the TGSE campus: Near Navalur bridge, Tadasinakoppa, Dharwad 580114.',
+    a: 'Fill the enquiry form on this page, or call or WhatsApp the admissions office on 95910 43381. Seats are limited and batches are small.',
   },
 ];
 
@@ -196,7 +196,7 @@ export const vacationShortAnswers = [
   {
     term: 'How to register',
     answer:
-      'Fill the online application form, or call or WhatsApp the admissions office. Seats are limited and batches are small.',
+      'Fill the enquiry form on this page, or call or WhatsApp the admissions office on 95910 43381. Seats are limited and batches are small.',
   },
 ];
 
