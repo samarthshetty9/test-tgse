@@ -3,7 +3,7 @@ import { AnnualReportHeroLink } from '@/components/shared/AnnualReport';
 
 const Hero = () => {
   return (
-    <section className="bg-gradient-hero relative flex items-center justify-center overflow-hidden pt-28 pb-4 md:pt-36 md:pb-24">
+    <section className="bg-gradient-hero relative flex items-center justify-center overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
 
       {/* 1. BACKGROUND GLOWS (Design) */}
       <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#F3D03E] opacity-10 blur-3xl md:h-96 md:w-96"></div>
@@ -36,9 +36,11 @@ const Hero = () => {
         <circle cx="38" cy="10" r="2" fill="currentColor" stroke="none" />
       </svg>
 
-      {/* The annual report, as a quiet tab at the right of the hero on wide
-          screens. Below xl it becomes a pill under the phone numbers. */}
+      {/* The annual report floats over the hero, never in its flow: a quiet
+          tab at the right edge on wide screens, a small pill in the
+          bottom-right corner on phones and tablets. */}
       <AnnualReportHeroLink variant="tab" />
+      <AnnualReportHeroLink variant="pill" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-5 text-center sm:px-8">
 
@@ -131,12 +133,6 @@ const Hero = () => {
         <p className="animate-on-scroll mt-4 text-[11px] tracking-wide text-white/75 sm:text-xs" style={{ animationDelay: '0.7s' }}>
           Also on 95380 01300 &middot; 98862 28821 &middot; 98806 10767
         </p>
-
-        {/* Same annual report link on phones and tablets, where the hero has no
-            free space at its right edge. */}
-        <div className="mt-4 xl:hidden">
-          <AnnualReportHeroLink variant="pill" />
-        </div>
       </div>
     </section>
   );
