@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { NAP } from '@/lib/seo';
 
 const ContactForm = () => {
     const [formData, setFormData] = useState({
@@ -11,6 +12,7 @@ const ContactForm = () => {
     });
     const [errors, setErrors] = useState({});
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [sendState, setSendState] = useState('idle'); // idle | sent | draft | failed
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -36,19 +38,43 @@ const ContactForm = () => {
         if (!validateForm()) return;
 
         setIsSubmitting(true);
+        setSendState('idle');
 
-        // Open Gmail compose with prefilled data
-        const to = 'info@tgse.org.in';
-        const subject = encodeURIComponent(`Contact Form: Message from ${formData.firstName} ${formData.lastName}`);
+        const name = `${formData.firstName} ${formData.lastName}`.trim();
+
+        try {
+            const response = await fetch('/api/enquiry', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ source: 'contact', name, email: formData.email, message: formData.message }),
+            });
+
+            if (response.ok) {
+                setSendState('sent');
+                setFormData({ firstName: '', lastName: '', email: '', message: '' });
+            } else if (response.status === 503) {
+                // Not wired to the Sheet yet: fall back to the Gmail draft, as before.
+                openDraft(name);
+                setSendState('draft');
+            } else {
+                setSendState('failed');
+            }
+        } catch (error) {
+            setSendState('failed');
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    const openDraft = (name) => {
+        const to = NAP.email; // the one address the whole site publishes
+        const subject = encodeURIComponent(`Contact Form: Message from ${name}`);
         const body = encodeURIComponent(
-            `Name: ${formData.firstName} ${formData.lastName}\n` +
+            `Name: ${name}\n` +
             `Email: ${formData.email}\n\n` +
             `Message:\n${formData.message}`
         );
-
         window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`, '_blank');
-
-        setIsSubmitting(false);
     };
 
     const inputClasses = (fieldName) => `w-full px-4 py-3 rounded-lg border ${errors[fieldName] ? 'border-red-500' : 'border-gray-200'} focus:border-[#5D1528] focus:ring-1 focus:ring-[#5D1528] outline-none transition`;
@@ -136,6 +162,25 @@ const ContactForm = () => {
                 >
                     {isSubmitting ? 'Sending...' : 'Send Message'}
                 </button>
+
+                {sendState === 'sent' && (
+                    <div role="status" className="rounded-xl bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-800">
+                        Thank you. Your message is with the school, and the office will reply to {formData.email || 'your email'}.
+                    </div>
+                )}
+                {sendState === 'draft' && (
+                    <div role="status" className="rounded-xl bg-[#F3D03E]/15 border border-[#F3D03E] px-4 py-3 text-sm text-[#5D1528]">
+                        A Gmail draft has opened in a new tab. Press Send there to deliver it to the school.
+                    </div>
+                )}
+                {sendState === 'failed' && (
+                    <div role="alert" className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+                        That did not send. Please try again, or call{' '}
+                        <a href="tel:+919886228821" className="font-bold underline">+91 98862 28821</a>{' '}
+                        or email{' '}
+                        <a href={'mailto:' + NAP.email} className="font-bold underline">{NAP.email}</a>.
+                    </div>
+                )}
             </form>
         </div>
     );
