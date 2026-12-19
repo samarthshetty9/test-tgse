@@ -23,7 +23,7 @@ const DownloadIcon = ({ className }) => (
  * The annual report in the home hero.
  *
  * `tab` is the quiet pill that sits at the right edge of the hero on wide
- * screens. Below lg there is no free space beside the hero text, so `pill` is
+ * screens. Below xl there is no free space beside the hero text, so `pill` is
  * the compact single-line version that sits under the phone numbers instead
  * (see Hero.js). Both say what the file is and how big it is before a parent
  * on a phone data plan taps it.
@@ -37,7 +37,7 @@ export function AnnualReportHeroLink({ variant = 'tab' }) {
       download
       className={
         isTab
-          ? 'group absolute right-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-start gap-1 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-left backdrop-blur-sm transition-colors duration-300 hover:border-[#F3D03E]/60 hover:bg-white/20 lg:flex'
+          ? 'group absolute right-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-start gap-1 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-left backdrop-blur-sm transition-colors duration-300 hover:border-[#F3D03E]/60 hover:bg-white/20 xl:flex'
           : 'group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 backdrop-blur-sm transition-colors duration-300 hover:border-[#F3D03E]/60 hover:bg-white/20'
       }
     >
