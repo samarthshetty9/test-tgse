@@ -3,7 +3,7 @@ import { AnnualReportHeroLink } from '@/components/shared/AnnualReport';
 
 const Hero = () => {
   return (
-    <section className="bg-gradient-hero relative flex items-center justify-center overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
+    <section className="bg-gradient-hero relative flex items-center justify-center overflow-hidden pt-28 pb-14 md:pt-36 md:pb-24">
 
       {/* 1. BACKGROUND GLOWS (Design) */}
       <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#F3D03E] opacity-10 blur-3xl md:h-96 md:w-96"></div>
