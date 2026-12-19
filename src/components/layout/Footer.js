@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { NAP } from '@/lib/seo';
+import { AnnualReportFooterLink } from '@/components/shared/AnnualReport';
 
 // Real destinations: these used to be href="#" and led nowhere.
 const footerLinks = [
@@ -25,6 +26,7 @@ const Footer = () => (
         <p className="text-white/70 text-sm leading-relaxed max-w-xs">
           Nurturing young minds with excellence since 2010. Creating the leaders of tomorrow.
         </p>
+        <AnnualReportFooterLink />
       </div>
 
       {/* Column 2: Quick Links (Interactive) */}
