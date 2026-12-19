@@ -1,22 +1,19 @@
-// Every enquiry from the site, mailed to the school.
+// Every enquiry from the site: one row in the school's Sheet and one email to
+// principal@tgse.org.in.
 //
-// Both forms (the vacation enquiry form and the contact form) post here. This
-// function validates the submission and sends one email to
-// principal@tgse.org.in containing every field the person entered. It answers
-// success ONLY when the mail provider accepted the message, so the page can
-// never say "thank you" for an enquiry that was not actually sent.
+// Both site forms post here. This function validates the submission and hands
+// it to the school's own Google Apps Script web app, which appends the row and
+// sends the email from the school's Google account. The function answers
+// success ONLY when that script confirms both the row and the mail, so the page
+// can never say "thank you" for an enquiry that was not recorded.
 //
 // Environment variables (set in Netlify, never in the repo):
-//   RESEND_API_KEY    the mail provider's key
-//   TGSE_MAIL_FROM    the sender, on a domain verified with the provider
-//   TGSE_MAIL_TO      optional, defaults to principal@tgse.org.in
+//   TGSE_SHEET_WEBHOOK   the Apps Script web app URL (ends in /exec)
+//   TGSE_WEBHOOK_SECRET  the shared secret the script checks
 //
-// Until the key and sender are set the endpoint answers 503 "not_configured"
-// and the forms fall back to today's behaviour, so nothing is lost in the
-// meantime and nothing pretends to have been sent.
-
-const MAIL_TO_DEFAULT = 'principal@tgse.org.in';
-const MAIL_API = 'https://api.resend.com/emails';
+// Until both are set the endpoint answers 503 "not_configured" and the forms
+// fall back to today's behaviour, so enquiries are still captured and nothing
+// pretends to be saved.
 
 const json = (statusCode, body) => ({
   statusCode,
@@ -28,9 +25,6 @@ const clean = (value, limit) =>
   String(value == null ? '' : value).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, limit);
 
 const MAX = { name: 120, phone: 20, email: 160, message: 2000, grade: 40 };
-
-const escapeHtml = (value) =>
-  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' });
@@ -66,51 +60,46 @@ exports.handler = async (event) => {
     if (!gradeNow || !gradeWanted || !atTgse) return json(400, { ok: false, error: 'missing_grade' });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.TGSE_MAIL_FROM;
-  const to = process.env.TGSE_MAIL_TO || MAIL_TO_DEFAULT;
-  if (!apiKey || !from) return json(503, { ok: false, error: 'not_configured' });
+  const webhook = process.env.TGSE_SHEET_WEBHOOK;
+  const secret = process.env.TGSE_WEBHOOK_SECRET;
+  if (!webhook || !secret) return json(503, { ok: false, error: 'not_configured' });
 
-  const fields = [
-    ['Form', source === 'contact' ? 'Contact form' : 'Vacation classes form'],
-    ['Name', name],
-    ['Phone', phone],
-    ['Email', email],
-    ['Student', studentName],
-    ['Grade now', gradeNow],
-    ['Grade wanted', gradeWanted],
-    ['Already at TGSE', atTgse],
-    ['Previous school', previousSchool],
-    ['Message', message],
-    ['Received', new Date().toISOString()],
-  ].filter(([, value]) => value);
-
-  const subject = `Website enquiry: ${name}${phone ? ' - ' + phone : ''}`;
-  const text = fields.map(([label, value]) => `${label}: ${value}`).join('\n');
-  const html = `<h2 style="font-family:sans-serif">Website enquiry</h2><table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${fields
-    .map(
-      ([label, value]) =>
-        `<tr><td style="padding:4px 12px 4px 0;color:#555;vertical-align:top">${escapeHtml(label)}</td><td style="padding:4px 0">${escapeHtml(value)}</td></tr>`
-    )
-    .join('')}</table>`;
+  const record = {
+    secret,
+    source,
+    receivedAt: new Date().toISOString(),
+    name,
+    phone,
+    email,
+    studentName,
+    gradeNow,
+    gradeWanted,
+    atTgse,
+    previousSchool,
+    message,
+  };
 
   try {
-    const response = await fetch(MAIL_API, {
+    const response = await fetch(webhook, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to: [to], reply_to: email || undefined, subject, text, html }),
-      signal: AbortSignal.timeout(15000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(record),
+      signal: AbortSignal.timeout(20000),
     });
-
-    if (!response.ok) {
-      const detail = await response.text();
-      console.error('enquiry mail refused', response.status, detail.slice(0, 300));
-      return json(502, { ok: false, error: 'not_sent' });
+    const text = await response.text();
+    let result = {};
+    try {
+      result = JSON.parse(text || '{}');
+    } catch (error) {
+      result = {};
     }
-
+    if (!response.ok || result.ok !== true) {
+      console.error('enquiry not recorded', response.status, result.step || '', text.slice(0, 300));
+      return json(502, { ok: false, error: 'not_recorded' });
+    }
     return json(200, { ok: true });
   } catch (error) {
-    console.error('enquiry mail failed', error && error.message);
-    return json(502, { ok: false, error: 'not_sent' });
+    console.error('enquiry webhook failed', error && error.message);
+    return json(502, { ok: false, error: 'not_recorded' });
   }
 };
