@@ -12,6 +12,7 @@ const ContactForm = () => {
     });
     const [errors, setErrors] = useState({});
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [sent, setSent] = useState(false);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -38,7 +39,7 @@ const ContactForm = () => {
 
         setIsSubmitting(true);
 
-        // Open Gmail compose with prefilled data
+        // Build the message the visitor sends from their own mail app
         const to = NAP.email; // the one address the whole site publishes
         const subject = encodeURIComponent(`Contact Form: Message from ${formData.firstName} ${formData.lastName}`);
         const body = encodeURIComponent(
@@ -47,12 +48,46 @@ const ContactForm = () => {
             `Message:\n${formData.message}`
         );
 
-        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`, '_blank');
+        // A mailto: link opens whatever mail app the visitor has, on a phone or a
+        // desktop. The confirmation panel below carries the address and the phone
+        // as a fallback, so a device with no mail app set up is never a dead end.
+        window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
 
+        setSent(true);
         setIsSubmitting(false);
     };
 
     const inputClasses = (fieldName) => `w-full px-4 py-3 rounded-lg border ${errors[fieldName] ? 'border-red-500' : 'border-gray-200'} focus:border-[#5D1528] focus:ring-1 focus:ring-[#5D1528] outline-none transition`;
+
+    if (sent) {
+        return (
+            <div className="bg-[#FDFBF7] p-8 rounded-3xl border border-gray-100 text-center">
+                <h3 className="text-2xl font-serif font-bold text-[#5D1528] mb-3">Your message is ready to send</h3>
+                <p className="text-gray-600 leading-relaxed">
+                    Your mail app should have opened with the message filled in. Press send there and it reaches the
+                    school office.
+                </p>
+                <p className="text-gray-600 leading-relaxed mt-4">
+                    If nothing opened, write to{' '}
+                    <a href={`mailto:${NAP.email}`} className="font-bold text-[#5D1528] hover:underline">
+                        {NAP.email}
+                    </a>{' '}
+                    or call{' '}
+                    <a href={`tel:${NAP.phoneE164}`} className="font-bold text-[#5D1528] hover:underline">
+                        {NAP.phoneDisplay}
+                    </a>
+                    .
+                </p>
+                <button
+                    type="button"
+                    onClick={() => setSent(false)}
+                    className="mt-6 text-sm font-bold text-[#5D1528] hover:underline"
+                >
+                    Write another message
+                </button>
+            </div>
+        );
+    }
 
     return (
         <div className="bg-[#FDFBF7] p-8 rounded-3xl border border-gray-100">
