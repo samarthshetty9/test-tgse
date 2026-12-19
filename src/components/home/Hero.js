@@ -37,7 +37,7 @@ const Hero = () => {
       </svg>
 
       {/* The annual report, as a quiet tab at the right of the hero on wide
-          screens. Below lg it becomes a pill under the phone numbers. */}
+          screens. Below xl it becomes a pill under the phone numbers. */}
       <AnnualReportHeroLink variant="tab" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-5 text-center sm:px-8">
@@ -134,7 +134,7 @@ const Hero = () => {
 
         {/* Same annual report link on phones and tablets, where the hero has no
             free space at its right edge. */}
-        <div className="mt-4 lg:hidden">
+        <div className="mt-4 xl:hidden">
           <AnnualReportHeroLink variant="pill" />
         </div>
       </div>
