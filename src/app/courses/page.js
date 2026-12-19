@@ -7,7 +7,7 @@ import { pageMetadata, NAP } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Courses at TGSE, Dharwad | Grade 1 to 10 and Summer 2027',
   description:
-    'The courses at The Global School of Excellence, Dharwad: Karnataka State Board classes for Grade 1 to 10, and the 45-day summer course for Class 6 to 10 from 2 April to 24 May 2027 with AI and robotics.',
+    'Courses at TGSE, Dharwad: Karnataka State Board classes for Grade 1 to 10, and the 45-day summer course for Class 6 to 10 from 2 April to 24 May 2027.',
   path: '/courses',
   imageAlt: 'Classrooms at The Global School of Excellence, Dharwad',
 });

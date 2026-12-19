@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'About TGSE, Dharwad | The Global School of Excellence',
   description:
-    'About The Global School of Excellence in Dharwad: part of Excellent Group of Institutions, teaching Grade 1 to 10 on the Karnataka State Board, with small classes and a 30-year teaching legacy.',
+    'About The Global School of Excellence, Dharwad: part of Excellent Group of Institutions, teaching Grade 1 to 10 on the Karnataka State Board with small classes.',
   path: '/about-us',
   imageAlt: 'The Global School of Excellence, Dharwad',
 });

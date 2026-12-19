@@ -79,9 +79,9 @@ function MomentsStrip() {
 }
 
 export const metadata = pageMetadata({
-  title: 'The Global School of Excellence, Dharwad | Summer Vacation Classes 2027',
+  title: 'The Global School of Excellence, Dharwad | Summer Classes',
   description:
-    'The Global School of Excellence, Dharwad: summer vacation classes for Grade 6 to 10 from 2 April to 24 May 2027, and a Karnataka State Board school for Grade 1 to 10.',
+    'Summer vacation classes for Grade 6 to 10 in Dharwad, 2 April to 24 May 2027, at a Karnataka State Board school for Grade 1 to 10.',
   path: '/',
   image: '/gallery/complete.jpeg',
   imageAlt: 'Students at The Global School of Excellence, Dharwad',

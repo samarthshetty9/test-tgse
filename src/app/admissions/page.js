@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'School Admissions 2026-27 in Dharwad | TGSE',
   description:
-    'Admissions for 2026-27 at The Global School of Excellence, Dharwad: the application process, key dates and how to visit the campus. Summer vacation classes for Class 6 to 10 run from 2 April 2027.',
+    'Admissions for 2026-27 at The Global School of Excellence, Dharwad: how to apply, key dates and campus visits. Summer classes start 2 April 2027.',
   path: '/admissions',
   imageAlt: 'The Global School of Excellence campus, Dharwad',
 });

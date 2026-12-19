@@ -7,7 +7,7 @@ import { pageMetadata, NAP, SITE_URL } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Admission FAQs | TGSE, Dharwad',
   description:
-    'Answers to the questions parents ask about admission to The Global School of Excellence, Dharwad: how to apply, which grades, documents, the interaction, fees and visiting the campus.',
+    'Answers to the questions parents ask about admission to TGSE, Dharwad: how to apply, which grades, documents, fees and visiting the campus.',
   path: '/admission-faqs',
   imageAlt: 'The Global School of Excellence campus, Dharwad',
 });

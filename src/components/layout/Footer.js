@@ -7,7 +7,9 @@ import { AnnualReportFooterLink } from '@/components/shared/AnnualReport';
 const footerLinks = [
   { label: 'About Us', href: '/about-us' },
   { label: 'Academics', href: '/academics' },
+  { label: 'Courses', href: '/courses' },
   { label: 'Admissions', href: '/admissions' },
+  { label: 'Admission FAQs', href: '/admission-faqs' },
   { label: 'Summer Vacation Classes', href: '/vacation-classes' },
   { label: 'Gallery', href: '/gallery' },
 ];
@@ -24,7 +26,7 @@ const Footer = () => (
           TGSE<span className="text-[#F3D03E]">.</span>
         </div>
         <p className="text-white/70 text-sm leading-relaxed max-w-xs">
-          Nurturing young minds with excellence. Creating the leaders of tomorrow.
+          Nurturing young minds with excellence since 2010. Creating the leaders of tomorrow.
         </p>
         <AnnualReportFooterLink />
       </div>
