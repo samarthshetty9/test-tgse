@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { NAP } from '@/lib/seo';
 
 const ContactForm = () => {
     const [formData, setFormData] = useState({
@@ -38,7 +39,7 @@ const ContactForm = () => {
         setIsSubmitting(true);
 
         // Open Gmail compose with prefilled data
-        const to = 'info@tgse.org.in';
+        const to = NAP.email; // the one address the whole site publishes
         const subject = encodeURIComponent(`Contact Form: Message from ${formData.firstName} ${formData.lastName}`);
         const body = encodeURIComponent(
             `Name: ${formData.firstName} ${formData.lastName}\n` +
