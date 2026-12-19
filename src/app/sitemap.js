@@ -2,7 +2,7 @@ import { SITE_URL } from '@/lib/seo';
 
 // Update this when page content changes; a build date would tell crawlers
 // every page changed on every deploy.
-const LAST_UPDATED = '2026-12-18';
+const LAST_UPDATED = '2026-12-19';
 
 const pages = [
   { path: '/', changeFrequency: 'monthly', priority: 1 },
@@ -11,6 +11,8 @@ const pages = [
   { path: '/summer-ai-and-robotics-classes', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/admissions', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/academics', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/courses', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/admission-faqs', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/about-us', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/gallery', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.6 },
