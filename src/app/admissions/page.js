@@ -32,7 +32,7 @@ export default function AdmissionsPage() {
                     <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-5 text-center md:text-left">
                         <div>
                             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F3D03E] mb-2">Summer 2027</p>
-                            <h2 className="text-xl md:text-2xl font-serif font-bold text-white leading-snug">
+                            <h2 className="text-xl md:text-2xl font-serif font-bold text-white leading-snug md:leading-8">
                                 Summer vacation classes in Dharwad, Class 6 to 10
                             </h2>
                             <p className="text-white/75 text-sm mt-1">

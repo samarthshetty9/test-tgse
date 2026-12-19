@@ -19,7 +19,7 @@ const PageHero = ({ title, highlight, subtitle, children }) => {
                     {title} <span className="text-[#F3D03E]">{highlight}</span>
                 </h1>
                 {subtitle && (
-                    <p className="text-white/90 text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed mb-8">
+                    <p className="text-white/90 text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed mb-8 md:leading-7">
                         {subtitle}
                     </p>
                 )}

@@ -66,11 +66,11 @@ const Stats = () => (
               {stat.icon}
             </span>
 
-            <span className="font-serif text-[1.7rem] font-bold leading-none text-[#F3D03E] transition-transform duration-300 group-hover:scale-110 sm:text-4xl md:text-5xl">
+            <span className="font-serif text-[1.7rem] font-bold leading-none text-[#F3D03E] transition-transform duration-300 group-hover:scale-110 sm:text-4xl md:text-5xl sm:leading-10 md:leading-none">
               {stat.value}
             </span>
 
-            <span className="mt-2 text-[10px] font-bold uppercase leading-tight tracking-[0.12em] text-white/75 transition-colors group-hover:text-white md:text-xs md:tracking-widest">
+            <span className="mt-2 text-[10px] font-bold uppercase leading-tight tracking-[0.12em] text-white/75 transition-colors group-hover:text-white md:text-xs md:tracking-widest md:leading-4">
               {stat.label}
             </span>
 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import Hero from '@/components/home/Hero';
 import Stats from '@/components/home/Stats';
@@ -40,9 +41,9 @@ function MomentsStrip() {
           <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#C9A227] md:text-xs">
             Life at TGSE
           </span>
-          <h3 className="mt-2 font-serif text-[1.9rem] font-bold leading-tight text-[#5D1528] sm:text-3xl md:text-4xl">
+          <h2 className="mt-2 font-serif text-[1.9rem] font-bold leading-tight text-[#5D1528] sm:text-3xl md:text-4xl sm:leading-9 md:leading-10">
             Little moments from our campus
-          </h3>
+          </h2>
           <Link
             href="/gallery"
             className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#5D1528] underline decoration-[#F3D03E] decoration-2 underline-offset-4 transition-colors hover:text-[#C9A227]"
@@ -60,10 +61,12 @@ function MomentsStrip() {
               key={m.src}
               className={`${m.wide ? 'col-span-2 sm:col-span-1' : ''} ${m.tilt} overflow-hidden rounded-[1.25rem] border-[5px] border-white bg-white shadow-[0_12px_30px_rgba(93,21,40,0.14)] transition-transform duration-300 hover:rotate-0 hover:scale-[1.02] sm:border-[6px]`}
             >
-              <img
+              <Image
                 src={m.src}
                 alt={m.alt}
-                loading="lazy"
+                width={900}
+                height={675}
+                sizes={m.wide ? '(max-width: 640px) 100vw, 33vw' : '(max-width: 640px) 50vw, 33vw'}
                 className="aspect-[4/3] w-full object-cover"
               />
             </figure>

@@ -44,9 +44,9 @@ const Features = () => (
       </span>
 
       {/* Header */}
-      <h3 className="animate-on-scroll text-[2rem] font-serif font-bold leading-[1.1] text-[#5D1528] sm:text-3xl md:text-4xl">
+      <h2 className="animate-on-scroll text-[2rem] font-serif font-bold leading-[1.1] text-[#5D1528] sm:text-3xl md:text-4xl sm:leading-9 md:leading-10">
         Why Choose TGSE?
-      </h3>
+      </h2>
 
       {/* POLISH 2: Decorative Divider */}
       <div className="mb-5 mt-3 flex items-center justify-center gap-2">
@@ -55,7 +55,7 @@ const Features = () => (
         <div className="h-px w-10 bg-[#F3D03E] md:w-12"></div>
       </div>
 
-      <p className="animate-on-scroll mx-auto mb-10 max-w-xl text-[0.95rem] leading-relaxed text-gray-600 sm:text-base md:mb-16 md:max-w-2xl">
+      <p className="animate-on-scroll mx-auto mb-10 max-w-xl text-[0.95rem] leading-relaxed text-gray-600 sm:text-base md:mb-16 md:max-w-2xl sm:leading-6">
         We provide a nurturing environment where every student can thrive.
       </p>
 
@@ -78,9 +78,9 @@ const Features = () => (
             </div>
 
             <div className="relative min-w-0">
-              <h4 className="mb-1 font-serif text-[1.05rem] font-bold text-[#5D1528] sm:mb-2 sm:text-lg">
+              <h3 className="mb-1 font-serif text-[1.05rem] font-bold text-[#5D1528] sm:mb-2 sm:text-lg">
                 {item.title}
-              </h4>
+              </h3>
               <p className="text-sm leading-relaxed text-gray-500 sm:mb-4">
                 {item.desc}
               </p>

@@ -19,7 +19,7 @@ const Timeline = () => {
                         {i !== 3 && <div className="w-0.5 h-full bg-gray-200 mt-4 group-hover:bg-[#5D1528]/30 transition-colors"></div>}
                     </div>
                     <div className="pb-8">
-                        <h4 className="text-xl font-bold text-[#5D1528] mb-2">{item.title}</h4>
+                        <h3 className="text-xl font-bold text-[#5D1528] mb-2">{item.title}</h3>
                         <p className="text-gray-600 leading-relaxed">{item.desc}</p>
                     </div>
                 </div>

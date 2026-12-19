@@ -38,9 +38,9 @@ const Testimonials = () => (
       <span className="animate-on-scroll mb-2 block text-[11px] font-bold uppercase tracking-[0.22em] text-[#C9A227] md:text-xs">
         From our parents
       </span>
-      <h3 className="animate-on-scroll mb-3 font-serif text-[2rem] font-bold leading-[1.1] text-[#5D1528] sm:text-3xl md:text-4xl">
+      <h2 className="animate-on-scroll mb-3 font-serif text-[2rem] font-bold leading-[1.1] text-[#5D1528] sm:text-3xl md:text-4xl sm:leading-9 md:leading-10">
         What Our Community Says
-      </h3>
+      </h2>
 
       {/* Small gold sparkle pair, a friendly school touch */}
       <div className="mb-4 flex items-center justify-center gap-2">
@@ -49,7 +49,7 @@ const Testimonials = () => (
         <span className="h-1.5 w-1.5 rotate-45 bg-[#F3D03E]"></span>
       </div>
 
-      <p className="animate-on-scroll mx-auto max-w-xl text-[0.95rem] leading-relaxed text-gray-600 sm:text-base md:text-lg" style={{ animationDelay: '0.1s' }}>
+      <p className="animate-on-scroll mx-auto max-w-xl text-[0.95rem] leading-relaxed text-gray-600 sm:text-base md:text-lg sm:leading-6 md:leading-7" style={{ animationDelay: '0.1s' }}>
         Hear from parents and students who are proud to be part of the TGSE family.
       </p>
     </div>
@@ -63,7 +63,7 @@ const Testimonials = () => (
           style={{ animationDelay: `${0.2 + (i * 0.1)}s` }}
         >
           {/* Giant Quote Watermark (Absolute Position) */}
-          <div className="absolute right-6 top-2 select-none font-serif text-7xl leading-none text-[#F3D03E]/15 transition-colors group-hover:text-[#F3D03E]/25 md:right-8 md:top-4 md:text-9xl">
+          <div className="absolute right-6 top-2 select-none font-serif text-7xl leading-none text-[#F3D03E]/15 transition-colors group-hover:text-[#F3D03E]/25 md:right-8 md:top-4 md:text-9xl md:leading-none">
             "
           </div>
 
@@ -73,7 +73,7 @@ const Testimonials = () => (
           </div>
 
           {/* Quote Text */}
-          <p className="relative z-10 mb-6 text-[0.98rem] italic leading-relaxed text-gray-700 sm:text-base md:mb-8 md:text-lg">
+          <p className="relative z-10 mb-6 text-[0.98rem] italic leading-relaxed text-gray-700 sm:text-base md:mb-8 md:text-lg sm:leading-6 md:leading-7">
             "{t.quote}"
           </p>
 
@@ -86,9 +86,9 @@ const Testimonials = () => (
             </div>
 
             <div>
-              <h5 className="text-[1.05rem] font-bold leading-tight text-[#5D1528] md:text-lg">
+              <h3 className="text-[1.05rem] font-bold leading-tight text-[#5D1528] md:text-lg md:leading-7">
                 {t.name}
-              </h5>
+              </h3>
               <p className="mt-1 text-[11px] font-bold uppercase tracking-wide text-gray-500 md:text-xs">
                 {t.role}
               </p>

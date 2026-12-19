@@ -29,7 +29,7 @@ const Footer = () => (
 
       {/* Column 2: Quick Links (Interactive) */}
       <div>
-        <h4 className="font-serif font-bold text-lg mb-6 text-[#F3D03E]">Explore</h4>
+        <h3 className="font-serif font-bold text-lg mb-6 text-[#F3D03E]">Explore</h3>
         <ul className="space-y-4 text-sm text-white/70">
           {footerLinks.map((item) => (
             <li key={item.href}>
@@ -45,7 +45,7 @@ const Footer = () => (
 
       {/* Column 3: Contact Info (With SVGs) */}
       <div>
-        <h4 className="font-serif font-bold text-lg mb-6 text-[#F3D03E]">Contact</h4>
+        <h3 className="font-serif font-bold text-lg mb-6 text-[#F3D03E]">Contact</h3>
         <div className="space-y-4 text-sm text-white/70">
           <div className="flex items-start gap-3">
             {/* Map Pin Icon */}
@@ -68,7 +68,7 @@ const Footer = () => (
 
       {/* Column 4: Hours & Socials */}
       <div>
-        <h4 className="font-serif font-bold text-lg mb-6 text-[#F3D03E]">Visit Us</h4>
+        <h3 className="font-serif font-bold text-lg mb-6 text-[#F3D03E]">Visit Us</h3>
         <p className="text-sm text-white/70 mb-6 leading-relaxed">
           Mon - Fri: 8:00 AM - 4:00 PM<br />
           Saturday: 9:00 AM - 1:00 PM

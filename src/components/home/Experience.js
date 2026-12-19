@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 
 const Experience = () => (
   <section className="mx-auto grid max-w-7xl items-center gap-8 overflow-hidden px-5 py-16 sm:px-8 md:grid-cols-2 md:gap-16 md:py-24">
@@ -9,7 +10,7 @@ const Experience = () => (
         Inside the classroom
       </span>
 
-      <h3 className="animate-on-scroll mb-4 font-serif text-[2rem] font-bold leading-[1.1] text-[#5D1528] sm:text-3xl md:mb-6 md:text-4xl">
+      <h2 className="animate-on-scroll mb-4 font-serif text-[2rem] font-bold leading-[1.1] text-[#5D1528] sm:text-3xl md:mb-6 md:text-4xl sm:leading-9 md:leading-10">
         <span className="block">A Complete Educational</span>
         <span className="relative block text-[#C9A227]">
           Experience
@@ -20,9 +21,9 @@ const Experience = () => (
             <path d="M3 7c18-5 36 3 54-1s36 4 54-2 36 4 86-2" />
           </svg>
         </span>
-      </h3>
+      </h2>
 
-      <p className="animate-on-scroll mb-7 text-[0.98rem] leading-relaxed text-gray-600 sm:text-base md:mb-10 md:text-lg" style={{ animationDelay: '0.1s' }}>
+      <p className="animate-on-scroll mb-7 text-[0.98rem] leading-relaxed text-gray-600 sm:text-base md:mb-10 md:text-lg sm:leading-6 md:leading-7" style={{ animationDelay: '0.1s' }}>
         At TGSE, we believe in providing a comprehensive education that prepares students for the challenges of tomorrow, blending academic rigor with character development.
       </p>
 
@@ -69,10 +70,12 @@ const Experience = () => (
 
       {/* 2. Main photo: the students together */}
       <div className="relative z-10 aspect-[4/3] overflow-hidden rounded-[1.5rem] border-[5px] border-white bg-gray-200 shadow-[0_18px_40px_rgba(93,21,40,0.22)] transition-transform duration-500 hover:scale-[1.01] md:rounded-[1.75rem] md:border-[6px]">
-        <img
+        <Image
           src="/home/students-together.jpg"
           alt="Students of all grades sitting together for a group photo in the school ground"
-          className="h-full w-full object-cover saturate-[1.06] brightness-[1.02]"
+          fill
+          sizes="(max-width: 768px) 100vw, 46vw"
+          className="object-cover saturate-[1.06] brightness-[1.02]"
         />
 
         {/* Gradient Overlay for text readability at bottom */}
@@ -87,9 +90,12 @@ const Experience = () => (
 
       {/* 4. Small overlapping photo: certificate day, a pinned-photo touch */}
       <div className="tgse-sway absolute -bottom-2 right-0 z-20 hidden w-36 rotate-3 overflow-hidden rounded-2xl border-4 border-white shadow-xl sm:block md:-bottom-1 md:-right-2 md:w-44">
-        <img
+        <Image
           src="/home/certificate-day.jpg"
           alt="A teacher handing a certificate to a student at a school ceremony"
+          width={900}
+          height={1125}
+          sizes="(max-width: 640px) 144px, 176px"
           className="aspect-[4/5] w-full object-cover"
         />
       </div>
