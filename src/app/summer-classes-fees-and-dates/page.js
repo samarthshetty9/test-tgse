@@ -10,7 +10,7 @@ import { NAP, pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Summer Classes in Dharwad: Fees, Timings and Dates | TGSE',
   description:
-    'What the 2027 summer classes in Dharwad cost, when they run and how to get the fee: 45 days from 2 April to 24 May 2027 at TGSE for Class 6 to 10. Fees and timings are given by the admissions office.',
+    'What the 2027 summer classes in Dharwad cost and when they run: 45 days from 2 April to 24 May 2027 for Class 6 to 10. Fees and timings on call.',
   path: '/summer-classes-fees-and-dates',
 });
 
