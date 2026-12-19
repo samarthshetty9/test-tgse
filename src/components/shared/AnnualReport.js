@@ -33,7 +33,7 @@ export function AnnualReportCard() {
             Annual report
           </span>
           <h2 className="mt-2 font-serif text-2xl font-bold leading-tight text-[#5D1528] md:text-3xl">
-            Annual Report {ANNUAL_REPORT.year}
+            Annual Report <span className="whitespace-nowrap">{ANNUAL_REPORT.year}</span>
           </h2>
           <p className="mt-3 text-base leading-relaxed text-gray-600">
             The school&rsquo;s annual report for the {ANNUAL_REPORT.year} academic year:{' '}
