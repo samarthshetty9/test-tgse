@@ -604,6 +604,12 @@ const LandingFooter = () => (
         <Link href="/admissions" className="hover:text-white transition-colors">
           School admissions
         </Link>
+        <Link href="/courses" className="hover:text-white transition-colors">
+          Courses
+        </Link>
+        <Link href="/admission-faqs" className="hover:text-white transition-colors">
+          Admission FAQs
+        </Link>
       </p>
     </div>
   </footer>

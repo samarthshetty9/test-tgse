@@ -42,10 +42,10 @@ const Navbar = () => {
         : 'bg-white py-4 shadow-sm'
         }`}
     >
-      <div className="max-w-7xl mx-auto px-8 md:px-20 flex justify-between items-center">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 xl:px-16 flex justify-between items-center gap-4">
 
         {/* --- LEFT SIDE: Logo & Text --- */}
-        <Link href="/" className="flex items-center gap-4 group">
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
           <Image
             src={logo}
             alt="TGSE Logo"
@@ -53,23 +53,25 @@ const Navbar = () => {
           />
 
           <div className="flex flex-col">
-            <span className="text-[#5D1528] font-serif font-bold text-lg md:text-xl leading-tight md:leading-7">
+            <span className="text-[#5D1528] font-serif font-bold text-lg md:text-xl leading-tight md:leading-7 whitespace-nowrap">
               The Global School
             </span>
-            <span className="text-[#5D1528] font-serif text-xs md:text-sm tracking-wide">
+            <span className="text-[#5D1528] font-serif text-xs md:text-sm tracking-wide whitespace-nowrap">
               of Excellence
             </span>
           </div>
         </Link>
 
         {/* --- RIGHT SIDE: Desktop Menu --- */}
-        <div className="hidden md:flex items-center gap-8">
-          <div className="flex gap-6">
+        <div className="hidden md:flex items-center gap-5 xl:gap-8">
+          <div className="flex gap-3 lg:gap-4 xl:gap-6 text-[14px] xl:text-[15px] whitespace-nowrap">
             <Link href="/" className={getLinkClasses('/')}>Home</Link>
             <Link href="/about-us" className={getLinkClasses('/about-us')}>About Us</Link>
             <Link href="/academics" className={getLinkClasses('/academics')}>Academics</Link>
+            <Link href="/courses" className={getLinkClasses('/courses')}>Courses</Link>
             <Link href="/gallery" className={getLinkClasses('/gallery')}>Gallery</Link>
             <Link href="/admissions" className={getLinkClasses('/admissions')}>Admissions</Link>
+            <Link href="/admission-faqs" className={getLinkClasses('/admission-faqs')}>Admission FAQs</Link>
             <Link href="/vacation-classes" className={getLinkClasses('/vacation-classes')}>Vacation Classes</Link>
             <Link href="/contact" className={getLinkClasses('/contact')}>Contact</Link>
           </div>
@@ -97,8 +99,10 @@ const Navbar = () => {
           <Link href="/" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Home</Link>
           <Link href="/about-us" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/about-us') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>About Us</Link>
           <Link href="/academics" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/academics') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Academics</Link>
+          <Link href="/courses" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/courses') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Courses</Link>
           <Link href="/gallery" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/gallery') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Gallery</Link>
           <Link href="/admissions" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/admissions') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Admissions</Link>
+          <Link href="/admission-faqs" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/admission-faqs') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Admission FAQs</Link>
           <Link href="/vacation-classes" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/vacation-classes') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Vacation Classes</Link>
           <Link href="/contact" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/contact') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Contact</Link>
 
