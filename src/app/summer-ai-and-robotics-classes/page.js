@@ -9,9 +9,9 @@ import { NAP, pageMetadata } from '@/lib/seo';
 // with only the facts the school gave us.
 
 export const metadata = pageMetadata({
-  title: 'AI and Robotics Summer Classes for School Students in Dharwad | TGSE',
+  title: 'AI and Robotics Summer Classes in Dharwad | TGSE',
   description:
-    'Summer classes in Dharwad where Class 6 to 10 students build a sensor-based smart bot and a first generative AI project, with no coding experience needed. 2 April to 24 May 2027 at TGSE.',
+    'Summer classes in Dharwad where Class 6 to 10 students build a smart bot and a first AI project, no coding needed. 2 April to 24 May 2027 at TGSE.',
   path: '/summer-ai-and-robotics-classes',
   image: '/1.jpeg',
   imageAlt: 'Students with the science model they built at TGSE, Dharwad',
