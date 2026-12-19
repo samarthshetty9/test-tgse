@@ -98,10 +98,6 @@ const Footer = () => (
       <p className="text-xs text-white/40 tracking-wider">
         © 2026 THE GLOBAL SCHOOL OF EXCELLENCE.
       </p>
-      <div className="flex gap-6 text-xs text-white/40 font-medium">
-        <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-        <a href="#" className="hover:text-white transition-colors">Terms of Use</a>
-      </div>
     </div>
   </footer>
 );
