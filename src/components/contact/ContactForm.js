@@ -66,7 +66,7 @@ const ContactForm = () => {
                             value={formData.firstName}
                             onChange={handleChange}
                             className={inputClasses('firstName')}
-                            placeholder="John"
+                            placeholder="Your first name"
                         />
                         {errors.firstName && (
                             <div className="flex items-center gap-2 mt-2 p-2 bg-[#F3D03E]/20 border border-[#F3D03E] rounded-lg">
@@ -83,7 +83,7 @@ const ContactForm = () => {
                             value={formData.lastName}
                             onChange={handleChange}
                             className={inputClasses('lastName')}
-                            placeholder="Doe"
+                            placeholder="Your last name"
                         />
                         {errors.lastName && (
                             <div className="flex items-center gap-2 mt-2 p-2 bg-[#F3D03E]/20 border border-[#F3D03E] rounded-lg">
@@ -102,7 +102,7 @@ const ContactForm = () => {
                         value={formData.email}
                         onChange={handleChange}
                         className={inputClasses('email')}
-                        placeholder="john@example.com"
+                        placeholder="Your email address"
                     />
                     {errors.email && (
                         <div className="flex items-center gap-2 mt-2 p-2 bg-[#F3D03E]/20 border border-[#F3D03E] rounded-lg">
