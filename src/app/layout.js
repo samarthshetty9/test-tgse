@@ -43,6 +43,9 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
 
+        {/* Anonymous page-load counter, no cookies */}
+        <script src="/tracker.js" defer></script>
+
         {/* Your Existing Variables */}
         <style>{`
           :root {
