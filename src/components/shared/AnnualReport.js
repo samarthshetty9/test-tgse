@@ -12,7 +12,7 @@ export const ANNUAL_REPORT = {
 };
 
 const DownloadIcon = ({ className }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
     <path d="M12 4v11" />
     <path d="M7 12l5 5 5-5" />
     <path d="M5 20h14" />
@@ -38,7 +38,7 @@ export function AnnualReportHeroLink({ variant = 'tab' }) {
       className={
         isTab
           ? 'group absolute right-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-start gap-1 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-left backdrop-blur-sm transition-colors duration-300 hover:border-[#F3D03E]/60 hover:bg-white/20 xl:flex'
-          : 'group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 backdrop-blur-sm transition-colors duration-300 hover:border-[#F3D03E]/60 hover:bg-white/20'
+          : 'group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 backdrop-blur-sm transition-colors duration-300 hover:border-[#F3D03E]/60 hover:bg-white/20'
       }
     >
       {isTab ? (
