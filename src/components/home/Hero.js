@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AnnualReportHeroLink } from '@/components/shared/AnnualReport';
 
 const Hero = () => {
   return (
@@ -34,6 +35,12 @@ const Hero = () => {
         <path d="M24 6l4.6 11.4L40 22l-11.4 4.6L24 38l-4.6-11.4L8 22l11.4-4.6z" />
         <circle cx="38" cy="10" r="2" fill="currentColor" stroke="none" />
       </svg>
+
+      {/* The annual report floats over the hero, never in its flow: a quiet
+          tab at the right edge on wide screens, a small pill in the
+          bottom-right corner on phones and tablets. */}
+      <AnnualReportHeroLink variant="tab" />
+      <AnnualReportHeroLink variant="pill" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-5 text-center sm:px-8">
 
