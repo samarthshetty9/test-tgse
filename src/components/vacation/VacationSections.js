@@ -175,6 +175,62 @@ const ShortAnswer = () => (
 );
 
 /* ------------------------------------------------------------------ */
+/* Coaching classes: the phrase parents here actually use              */
+/* ------------------------------------------------------------------ */
+
+const coachingPoints = [
+  {
+    title: 'Subject coaching',
+    line: 'Maths, Science and English, taught again from the ground up, with hands-on models instead of notes to memorise.',
+  },
+  {
+    title: 'The parts coaching usually leaves out',
+    line: 'Stage speaking, personality development, and a working AI project your child builds and demonstrates.',
+  },
+  {
+    title: 'On a school campus',
+    line: 'Classrooms, grounds and school bus transport, with the programme run by the school itself for 45 days.',
+  },
+];
+
+const CoachingExplainer = () => (
+  <section className="bg-white py-10 md:py-14 px-5 md:px-8">
+    <div className="max-w-4xl mx-auto">
+      <h2 className="text-center text-2xl md:text-3xl font-serif font-bold text-[#5D1528]">
+        Summer coaching classes in Dharwad: what that means here
+      </h2>
+      <Ornament />
+      <p className="text-center text-gray-600 max-w-2xl mx-auto text-sm md:text-base md:leading-6">
+        Most parents around Dharwad say summer coaching classes. What runs at TGSE for 45 days is
+        that, plus the parts a coaching class usually leaves out.
+      </p>
+
+      <div className="mt-8 grid sm:grid-cols-3 gap-4">
+        {coachingPoints.map((point) => (
+          <div key={point.title} className="bg-[#FDFBF7] rounded-2xl border border-[#5D1528]/10 p-5">
+            <h3 className="font-serif font-bold text-[#5D1528] text-base mb-2">{point.title}</h3>
+            <p className="text-gray-700 text-sm leading-relaxed md:leading-6">{point.line}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 bg-[#5D1528] rounded-2xl p-5 md:p-7 text-white">
+        <h3 className="font-serif font-bold text-lg md:text-xl mb-2">Coming from Hubballi</h3>
+        <p className="text-white/85 text-sm md:text-base leading-relaxed md:leading-6">
+          The campus is at Navalur Bridge in Dharwad, on the Pune to Bengaluru road that links
+          Dharwad and Hubballi, so families from Hubballi and the rest of the twin cities are on the
+          same road. School bus transport is available, and the admissions office on{' '}
+          <a href={'tel:' + PHONE_TEL} className="font-bold text-[#F3D03E] underline decoration-[#F3D03E]/40">
+            {PHONE_DISPLAY}
+          </a>{' '}
+          will tell you the stop nearest you.
+        </p>
+      </div>
+    </div>
+  </section>
+);
+
+/* ------------------------------------------------------------------ */
 /* What comes home                                                     */
 /* ------------------------------------------------------------------ */
 
@@ -567,6 +623,7 @@ export {
   LandingHeader,
   LandingHero,
   ShortAnswer,
+  CoachingExplainer,
   TakeHomeStrip,
   ProgramJourney,
   PhotoBand,
