@@ -1,6 +1,7 @@
 import React from 'react';
 import MissionVision from './MissionVision';
 import FoundersMessage from './FoundersMessage';
+import { AnnualReportCard } from '@/components/shared/AnnualReport';
 
 const AboutUs = () => {
     return (
@@ -49,6 +50,8 @@ const AboutUs = () => {
                 </div>
 
                 <FoundersMessage />
+
+                <AnnualReportCard />
 
             </div>
         </section>
