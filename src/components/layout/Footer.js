@@ -24,7 +24,7 @@ const Footer = () => (
           TGSE<span className="text-[#F3D03E]">.</span>
         </div>
         <p className="text-white/70 text-sm leading-relaxed max-w-xs">
-          Nurturing young minds with excellence since 2010. Creating the leaders of tomorrow.
+          Nurturing young minds with excellence. Creating the leaders of tomorrow.
         </p>
         <AnnualReportFooterLink />
       </div>
