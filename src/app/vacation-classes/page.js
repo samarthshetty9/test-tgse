@@ -2,6 +2,7 @@ import {
   LandingHeader,
   LandingHero,
   ShortAnswer,
+  CoachingExplainer,
   TakeHomeStrip,
   ProgramJourney,
   PhotoBand,
@@ -15,9 +16,9 @@ import {
 import { pageMetadata, vacationCourseJsonLd, vacationFaqJsonLd } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: 'Summer Vacation Classes in Dharwad | Class 6 to 10 | TGSE',
+  title: 'Summer Coaching and Vacation Classes in Dharwad | TGSE',
   description:
-    'Summer vacation classes in Dharwad for Class 6 to 10 at TGSE: 45 days from 2 April to 24 May 2027 covering Maths, Science, English, personality development and real-time AI projects.',
+    'Summer coaching classes in Dharwad for Class 6 to 10 at TGSE: 45 days from 2 April to 24 May 2027 covering Maths, Science, English, personality development and real-time AI projects. Open to students from Hubballi and the twin cities.',
   path: '/vacation-classes',
   image: '/2.jpeg',
   imageAlt: 'Students presenting the science model they built at TGSE, Dharwad',
@@ -30,6 +31,7 @@ export default function VacationClassesPage() {
       <main className="flex-grow">
         <LandingHero />
         <ShortAnswer />
+        <CoachingExplainer />
         <TakeHomeStrip />
         <ProgramJourney />
         <PhotoBand />
