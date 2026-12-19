@@ -1,6 +1,6 @@
 import { getStore } from "@netlify/blobs";
 
-const STATS_KEY = "tgse-000148387faf43b2891bbb7c";
+const STATS_KEY = "tgse-5c9b594aa90a728a7fc263e0";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
@@ -59,16 +59,16 @@ th{background:#f5f5f5} .note{color:#666;font-size:13px;margin-top:16px;line-heig
 <h1>The Global School of Excellence - Website visitors</h1>
 <p>Counting since <b>${esc(totals.since)}</b>. Total page loads so far: <b>${totals.views}</b></p>
 <h2>Summary</h2>
-<table><tr><th>Period</th><th>Page loads</th><th>Unique visitors (sum of days)</th></tr>
+<table><tr><th>Period</th><th>Page loads</th><th>Estimated visitors (sum of daily estimates)</th></tr>
 ${section("Last 7 days", last7)}
 ${section("Last 30 days", last30)}
 ${section("Last 3 months", last90)}
 </table>
 <h2>Day by day</h2>
-<table><tr><th>Date</th><th>Page loads</th><th>Unique visitors</th></tr>
+<table><tr><th>Date</th><th>Page loads</th><th>Estimated visitors that day</th></tr>
 ${rows}
 </table>
-<p class="note">Page loads = every time any page on the site is opened. Unique visitors counts each person once per day (one person visiting on 3 different days counts 3 times in a period sum). No personal data, IP addresses or cookies are stored.</p>
+<p class="note">Page loads = every time any page on the site is opened. Visitors are estimated per day: a browser is counted once per day, so a person who visits on three different days counts three times in a multi-day total. No personal data, IP addresses or cookies are stored.</p>
 </body></html>`;
 
     return new Response(html, {
