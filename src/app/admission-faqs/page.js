@@ -27,7 +27,7 @@ const admissionFaqs = [
   },
   {
     q: 'Are applications open now?',
-    a: 'Yes. The school lists application for 2026-27 as open now. Open house and entrance test dates are shown as announced soon and check website, so the admissions office will confirm the current date when you call.',
+    a: 'Yes. The school lists application for 2026-27 as open now. The open house is on request and the entrance test date is given on call, so the admissions office will confirm the current date when you call.',
   },
   {
     q: 'Is there an entrance test?',
