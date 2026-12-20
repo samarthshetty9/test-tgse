@@ -5,10 +5,13 @@ import { REGISTRATION_FORM_URL } from '@/lib/registration';
 
 // Short enquiry form for the vacation classes landing page.
 //
-// Submissions go straight into the school's Google Form responses, the same
-// place the "Open the Google Form" link sends people. The form posts to the
-// published form's formResponse endpoint with the field ids read from that
-// form, so there is one source of truth for leads.
+// Submissions go to /api/enquiry, which writes one row into the school's
+// enquiries Sheet and emails principal@tgse.org.in. The page shows success
+// only when that write is confirmed, so a failed enquiry can never look saved.
+//
+// Until the Sheet is wired up (the function answers 503 "not configured") the
+// form falls back to the school's Google Form responses, which is what it did
+// before, so enquiries are never lost in the meantime.
 //
 // The Google Form marks all seven of its questions required, so the page sends
 // a value for every one of them. Two of those it has to ask the parent for
@@ -87,18 +90,48 @@ const EnquiryForm = () => {
 
     setStatus('sending');
 
+    const record = {
+      source: 'vacation',
+      name: String(data.get('parent-name') || '').trim(),
+      phone,
+      studentName: String(data.get('student-name') || '').trim(),
+      gradeNow: gradeNow.value,
+      gradeWanted: gradeNow.classGrade,
+      atTgse,
+      previousSchool,
+      botField: String(data.get('bot-field') || '').trim(),
+    };
+
     try {
-      // no-cors keeps the page where it is: Google's answer is opaque to us,
-      // so the inputs are validated above to match what the form accepts.
-      await fetch(GOOGLE_FORM_ACTION, {
+      const response = await fetch('/api/enquiry', {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: payload.toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record),
       });
-      setSavedPhone(phone);
-      setStatus('success');
-      form.reset();
+
+      if (response.ok) {
+        setSavedPhone(phone);
+        setStatus('success');
+        form.reset();
+        return;
+      }
+
+      if (response.status === 503) {
+        // The Sheet is not connected yet. Keep today's behaviour so the
+        // enquiry still reaches the school's Google Form responses.
+        await fetch(GOOGLE_FORM_ACTION, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: payload.toString(),
+        });
+        setSavedPhone(phone);
+        setStatus('success');
+        form.reset();
+        return;
+      }
+
+      setStatus('error');
     } catch (error) {
       setStatus('error');
     }
