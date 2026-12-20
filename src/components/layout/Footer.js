@@ -98,6 +98,13 @@ const Footer = () => (
       <p className="text-xs text-white/40 tracking-wider">
         © 2026 THE GLOBAL SCHOOL OF EXCELLENCE.
       </p>
+      <p className="text-xs text-white/50 tracking-wider">
+        Part of the{' '}
+        <a href="https://excellentgroup.org.in/" className="underline underline-offset-4 hover:text-[#F3D03E] transition-colors">
+          Excellent Group of Institutions
+        </a>
+        , Vijayapura and Dharwad.
+      </p>
     </div>
   </footer>
 );
