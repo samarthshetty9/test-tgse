@@ -1,0 +1,10 @@
+# Cloudflare Pages project config.
+# The KV namespace id is created in the Cloudflare account; paste it here (or
+# bind it in the dashboard as TGSE_STATS) before the first deploy.
+name = "tgse"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-21"
+
+[[kv_namespaces]]
+binding = "TGSE_STATS"
+id = "PASTE_KV_NAMESPACE_ID"
