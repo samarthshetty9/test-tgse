@@ -4,6 +4,9 @@ import { SITE_URL } from '@/lib/seo';
 // quote pages: GPTBot and OAI-SearchBot (OpenAI), ClaudeBot (Anthropic),
 // PerplexityBot, Google-Extended (Gemini) and Applebot-Extended. Nothing here
 // sets nosnippet or max-snippet, so answers and snippets stay allowed.
+// Static export: this route is generated at build time on Cloudflare Pages.
+export const dynamic = 'force-static';
+
 const AI_CRAWLERS = [
   'GPTBot',
   'OAI-SearchBot',
