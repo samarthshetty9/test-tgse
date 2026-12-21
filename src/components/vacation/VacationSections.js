@@ -2,11 +2,12 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import logo from '../../assets/logo.png';
-import EnquiryForm from './EnquiryForm';
-import { NAP, vacationFaqs, vacationShortAnswers } from '@/lib/seo';
+import { GOOGLE_FORM_URL, NAP, vacationFaqs, vacationShortAnswers } from '@/lib/seo';
 
 // Landing page sections for the summer vacation classes page.
-// One job: get the registration. Minimal chrome, no links away from the page.
+// One job: get the registration. The details are captured in the school's own
+// Google Form, so every Register button opens that form and there is no form on
+// this page.
 // Every fact comes from the school's flyer and site; nothing is invented.
 
 const PHONE_DISPLAY = '95910 43381';
@@ -63,7 +64,9 @@ const LandingHeader = () => (
           <span className="hidden sm:inline">{PHONE_DISPLAY}</span>
         </a>
         <a
-          href="#register"
+          href={GOOGLE_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="bg-[#5D1528] text-white text-sm font-bold px-4 py-2.5 rounded-lg hover:bg-[#4a1120] transition-colors"
         >
           Register
@@ -111,7 +114,9 @@ const LandingHero = () => (
           </p>
 
           <a
-            href="#register"
+            href={GOOGLE_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
             className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#F3D03E] text-[#5D1528] font-bold py-4 px-8 rounded-lg shadow-lg hover:bg-white transition-all duration-300"
           >
             Register your child
@@ -457,7 +462,9 @@ const ProofBand = () => (
 
       <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
         <a
-          href="#register"
+          href={GOOGLE_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 bg-[#5D1528] text-white font-bold py-3.5 px-7 rounded-lg shadow-lg hover:bg-[#4a1120] transition-colors"
         >
           Register your child
@@ -487,11 +494,28 @@ const EnquirySection = () => (
       </h2>
       <Ornament />
       <p className="text-center text-gray-600 max-w-xl mx-auto mb-7 text-sm md:text-base">
-        Leave these details and the admissions office will call you about seats, timings and
-        fee. It takes a minute.
+        The registration form is the school&apos;s own Google Form. Fill it once and the admissions
+        office has your details and calls you about seats, timings and fee.
       </p>
 
-      <EnquiryForm />
+      <div className="bg-white rounded-3xl border border-[#5D1528]/10 shadow-xl p-6 md:p-9 text-center">
+        <a
+          href={GOOGLE_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#5D1528] text-white font-bold py-4 px-8 rounded-lg shadow-lg hover:bg-[#4a1120] transition-colors"
+        >
+          Open the enquiry form
+          <ArrowIcon />
+        </a>
+        <p className="mt-4 text-sm text-gray-600">
+          It opens in Google Forms in a new tab. Prefer to talk? Call or WhatsApp{' '}
+          <a href={'tel:' + PHONE_TEL} className="font-bold text-[#5D1528] hover:underline">
+            {PHONE_DISPLAY}
+          </a>
+          .
+        </p>
+      </div>
 
       <p className="text-center text-xs text-gray-500 mt-5">
         Grades 6 to 10 &middot; 2 April to 24 May 2027 &middot; 45 days &middot; {NAP.street},{' '}
@@ -550,7 +574,9 @@ const FinalCta = () => (
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <a
-          href="#register"
+          href={GOOGLE_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 bg-[#F3D03E] text-[#5D1528] font-bold py-3.5 px-7 rounded-lg shadow-lg hover:bg-white transition-colors"
         >
           Register your child
@@ -622,7 +648,9 @@ const LandingFooter = () => (
 const MobileCtaBar = () => (
   <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#FDFBF7]/95 backdrop-blur border-t border-[#5D1528]/10 px-3 py-2.5 shadow-[0_-6px_20px_rgba(93,21,40,0.12)]">
     <div className="flex gap-2">
-      <a href="#register" className="flex-1 bg-[#5D1528] text-white text-sm font-bold py-3 rounded-lg text-center">
+      <a href={GOOGLE_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer" className="flex-1 bg-[#5D1528] text-white text-sm font-bold py-3 rounded-lg text-center">
         Register
       </a>
       <a href={'tel:' + PHONE_TEL} className="flex-1 bg-[#F3D03E] text-[#5D1528] text-sm font-bold py-3 rounded-lg text-center">
