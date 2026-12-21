@@ -2,6 +2,9 @@ import { SITE_URL } from '@/lib/seo';
 
 // Update this when page content changes; a build date would tell crawlers
 // every page changed on every deploy.
+// Static export: generated once at build time on Cloudflare Pages.
+export const dynamic = 'force-static';
+
 const LAST_UPDATED = '2026-12-19';
 
 const pages = [
