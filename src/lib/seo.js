@@ -11,6 +11,11 @@ export const SITE_NAME = 'The Global School of Excellence';
 // One name, address and phone for the whole site. The visible text in the
 // footer, the contact page and the vacation page imports these, so the page
 // copy and the structured data can never disagree.
+// The school's own Google Form is the only place an enquiry is captured.
+// Its responses are what the admissions office works from.
+export const GOOGLE_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdbkoBr8N_OoyAg3tZsMxZYLCvLWZ-njNumsbt9b17bWLJqcw/viewform';
+
 export const NAP = {
   name: 'The Global School of Excellence',
   street: 'Near Navalur Bridge, Tadasinakoppa',
