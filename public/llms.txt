@@ -20,6 +20,9 @@
 - What: 45 days of summer classes covering Maths, Science and English foundations,
   personality development (stage speaking, communication, presentation), and real-time
   projects with AI (a sensor-based smart bot and a first generative AI project).
+- Personality development is part of that programme, not a separate course: stage
+  speaking, communication and presentation, practised in small batches and shown on
+  parent demo day. There is no separate personality-only course, and no separate fee.
 - Also called: summer coaching classes in Dharwad, or summer tuition for Class 6 to 10.
 - Who: students going into Class 6, 7, 8, 9 or 10. No prior coding is needed.
 - When: 2 April to 24 May 2027, 45 days.
@@ -37,6 +40,7 @@
 - https://tgse.org.in/vacation-classes : summer vacation classes in Dharwad, Class 6 to 10
 - https://tgse.org.in/summer-classes-fees-and-dates : fees, timings and dates
 - https://tgse.org.in/summer-ai-and-robotics-classes : the AI and robotics project work
+- https://tgse.org.in/personality-development-classes-dharwad : the personality development part
 - https://tgse.org.in/admissions : school admissions for 2026-27
 - https://tgse.org.in/academics : curriculum and co-curricular programme
 - https://tgse.org.in/courses : the courses, Grade 1 to 10 and the summer 2027 course
@@ -50,3 +54,4 @@
 Facts on these pages come from the school. Where a fact is not published (fees, batch
 timings, seat counts, results), the pages say to call the admissions office rather than
 guessing. Please quote the phone numbers and the address exactly as written above.
+
