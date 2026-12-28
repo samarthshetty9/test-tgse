@@ -333,6 +333,7 @@ const journey = [
     pitch: 'A quiet child and a loud one both need the same thing: practice standing up and being heard.',
     points: ['Stage speaking', 'Communication', 'Presentation'],
     outcome: 'Speaks to a room, not at the floor.',
+    link: { href: '/personality-development-classes-dharwad', label: 'More on the personality part' },
   },
   {
     no: '03',
@@ -397,6 +398,14 @@ const ProgramJourney = () => (
                 <ArrowIcon className="w-4 h-4 mt-0.5 shrink-0 text-[#F3D03E]" />
                 {step.outcome}
               </p>
+              {step.link && (
+                <Link
+                  href={step.link.href}
+                  className="mt-2 inline-block text-xs md:text-sm font-bold text-[#5D1528] underline underline-offset-4"
+                >
+                  {step.link.label}
+                </Link>
+              )}
             </div>
           </div>
         ))}
@@ -675,3 +684,4 @@ export {
   LandingFooter,
   MobileCtaBar,
 };
+
